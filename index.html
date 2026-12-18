@@ -357,44 +357,6 @@
         <!-- Zipcode status banner — shows current zipcode or prompts user to set one -->
         <div id="deals-zip-banner" style="background:var(--card);border:1px solid var(--b2);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:.82rem;color:var(--tx2);line-height:1.5"></div>
 
-        <!-- JWT expiry warning banner — shown when ShopRite service JWT is within 7 days of expiring -->
-        <div id="jwt-expiry-banner" style="display:none;background:#2a1a00;border:1px solid #D4A853;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:.82rem;color:#D4A853;line-height:1.5;font-weight:600"></div>
-
-        <!-- ═══ SHOPRITE DIGITAL COUPONS SECTION (collapsible) ═══ -->
-        <div id="coupons-section" style="margin-bottom:16px">
-          <!-- Coupons header — clickable to collapse/expand, with chevron indicator -->
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-            <div style="font-size:.75rem;color:var(--ac);font-weight:600;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;display:flex;align-items:center;gap:6px" onclick="toggleCouponsSection()"><span id="coupons-chevron" style="font-size:.6rem">▼</span> 🎟 ShopRite Digital Coupons</div>
-            <button class="btn bsm bs" onclick="refreshCoupons()" id="coupon-refresh-btn" style="font-size:.7rem;padding:4px 10px">↻ Refresh</button>
-          </div>
-          <!-- Collapsible body — hidden when section is collapsed -->
-          <div id="coupons-section-body">
-            <!-- Coupon search bar -->
-            <div style="display:flex;gap:8px;margin-bottom:10px">
-              <!-- Coupon search input with inline clear (×) button -->
-              <div class="input-clear-wrap">
-                <input class="qainp" id="coupon-search" placeholder="Search coupons… e.g. yogurt, cereal" onkeydown="if(event.key==='Enter')searchCoupons()" oninput="onSearchInput(this);filterCouponsLocal()"/>
-                <button class="input-clear-btn" type="button" onclick="clearSearch('coupon-search','filterCouponsLocal')" aria-label="Clear search">&times;</button>
-              </div>
-              <button class="btn bp" onclick="searchCoupons()" style="font-size:.8rem">Search</button>
-            </div>
-            <!-- Category filter chips for coupons — sticky so they stay accessible while scrolling -->
-            <div id="coupon-cats" class="sticky-chips" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;-webkit-overflow-scrolling:touch"></div>
-            <!-- Coupon status message (loading, errors) -->
-            <div id="coupon-status" style="font-size:.8rem;color:var(--mt);padding:10px 14px;background:var(--card);border-radius:10px;display:none"></div>
-            <!-- Coupon cards grid -->
-            <div id="coupon-list"></div>
-            <!-- Pagination size selector — lets user choose how many coupons to display -->
-            <div id="coupon-more" style="display:none;text-align:center;margin-top:10px">
-              <span style="font-size:.75rem;color:var(--mt);margin-right:4px">Show:</span>
-              <button class="btn bs bsm page-size-btn" data-section="coupons" data-size="10" onclick="setCouponsPageSize(10)">10</button>
-              <button class="btn bs bsm page-size-btn" data-section="coupons" data-size="25" onclick="setCouponsPageSize(25)">25</button>
-              <button class="btn bs bsm page-size-btn" data-section="coupons" data-size="50" onclick="setCouponsPageSize(50)">50</button>
-              <button class="btn bs bsm page-size-btn" data-section="coupons" data-size="all" onclick="setCouponsPageSize(Infinity)">All</button>
-            </div>
-          </div>
-        </div>
-
         <!-- ═══ FLIPP WEEKLY CIRCULAR DEALS SECTION (collapsible) ═══ -->
         <!-- Fetches full weekly circulars from Walmart, ALDI, Stop & Shop, and Wegmans -->
         <!-- via Flipp API. Deals are cached in Firestore with 24hr TTL. -->

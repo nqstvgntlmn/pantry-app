@@ -40,7 +40,7 @@ window.getIdToken = getIdToken;
 // so they can be attached to `window` for HTML onclick access.
 
 // Home screen: dashboard rendering, weekly/tonight views, export panel
-import { initHome, renderHome, renderAll, renderSum, renderWeek, renderTonight, updExport, setRenderInv, addLowToShop, toggleHomeSection, openRecipeMatch, showMoreMatches, addMissingToShop, changeWeek, openUniversalAdd, closeUniversalAdd, uniQtyStep, uniFracChange, setUniAddLoc, toggleUniAddNote, onUniAddInput, uniAddToSupplies, uniAddToShopping, uniAddScan, uniAddVoice, initUniQtyToolbar, openUniAddCatPicker, activityUndo, activityUncheck, activityRemoveShop, activityRemoveInv, activityRemoveRec, activityRevert, activityUndoCook, activityClearMeal, activityUnclip, activityUndoDeduct } from './ui/home.js';
+import { initHome, renderHome, renderAll, renderSum, renderWeek, renderTonight, updExport, setRenderInv, addLowToShop, toggleHomeSection, openRecipeMatch, showMoreMatches, addMissingToShop, changeWeek, openUniversalAdd, closeUniversalAdd, uniQtyStep, uniFracChange, setUniAddLoc, toggleUniAddNote, onUniAddInput, uniAddToSupplies, uniAddToShopping, uniAddScan, uniAddVoice, initUniQtyToolbar, openUniAddCatPicker, activityUndo, activityUncheck, activityRemoveShop, activityRemoveInv, activityRemoveRec, activityRevert, activityUndoCook, activityClearMeal, activityUndoDeduct } from './ui/home.js';
 
 // Inventory screen: render list, adjust quantities/expiry/notes, add items manually, import,
 // bottom sheet add flow (mirrors shopping), voice input for inventory
@@ -48,7 +48,7 @@ import { renderInv, openAdj, remItem, updL, adjQ, adjQD, adjE, adjNote, adjUnit,
 
 // Shopping screen: quick-add, toggle items, aisle grouping, share list,
 // "add to kitchen" flow, bulk purchase, deal search
-import { renderShop, qadd, togShop, toggleShNote, saveShNote, openShQty, adjShQty, saveShQty, togAisle, setSHT, shareList, openAddToKitchen, setAtkLoc, confirmAddToKitchen, buildList, bpTog, bpSelAll, bpConfirm, searchDeals, dealsFromList, addDealToList, renderDealsZipBanner, loadFlippDeals, refreshFlippDeals, filterDealStore, filterDealsLocal, loadMoreDeals, setDealsPageSize, initVoice, toggleVoice, stopVoice, recordCompleted, toggleAddNote, openShopAddSheet, closeShopAddSheet, shopAddScan, shopAddVoice, closeEnrichSheet, pickEnrichResult, searchAndEnrich, onShopInput, pickInlineResult, openItemDetail, closeItemDetail, deleteItemImage, triggerProductPhotoUpload, handleProductPhotoSelected, changeShopUnit, changeShopQty, changeShopQtyDirect, changeShopFrac, confirmVoiceMultiAdd, cancelVoiceMulti, editShopDetailName, saveShopDetailName, editShopDetailSubtitle, saveShopDetailSubtitle, editShopDetailCombined, saveShopDetailCombined, initShopQtyToolbar, shopQtyStep, shopFracChange, toggleShopDone, resetShopStagger, openShopAddCatPicker, changeShopCategory, loadCoupons, refreshCoupons, searchCoupons, filterCouponCat, filterCouponsLocal, clipCoupon, loadMoreCoupons, setCouponsPageSize, toggleCouponsSection, toggleDealsSection } from './ui/shopping.js';
+import { renderShop, qadd, togShop, toggleShNote, saveShNote, openShQty, adjShQty, saveShQty, togAisle, setSHT, shareList, openAddToKitchen, setAtkLoc, confirmAddToKitchen, buildList, bpTog, bpSelAll, bpConfirm, searchDeals, dealsFromList, addDealToList, renderDealsZipBanner, loadFlippDeals, refreshFlippDeals, filterDealStore, filterDealsLocal, loadMoreDeals, setDealsPageSize, initVoice, toggleVoice, stopVoice, recordCompleted, toggleAddNote, openShopAddSheet, closeShopAddSheet, shopAddScan, shopAddVoice, closeEnrichSheet, pickEnrichResult, searchAndEnrich, onShopInput, pickInlineResult, openItemDetail, closeItemDetail, deleteItemImage, triggerProductPhotoUpload, handleProductPhotoSelected, changeShopUnit, changeShopQty, changeShopQtyDirect, changeShopFrac, confirmVoiceMultiAdd, cancelVoiceMulti, editShopDetailName, saveShopDetailName, editShopDetailSubtitle, saveShopDetailSubtitle, editShopDetailCombined, saveShopDetailCombined, initShopQtyToolbar, shopQtyStep, shopFracChange, toggleShopDone, resetShopStagger, openShopAddCatPicker, changeShopCategory, toggleDealsSection } from './ui/shopping.js';
 
 // Recipes screen: CRUD, favorites, import from URL, scale servings, "what can I make",
 // add recipe ingredients to shopping list, star rating, tag filtering
@@ -623,7 +623,6 @@ window.activityRemoveRec = activityRemoveRec;     // Remove a recently-added/sav
 window.activityRevert = activityRevert;           // Revert a quantity/field change
 window.activityUndoCook = activityUndoCook;       // Undo a "cooked" mark on a meal
 window.activityClearMeal = activityClearMeal;     // Clear a planned meal
-window.activityUnclip = activityUnclip;           // Unclip a coupon (not supported by API)
 window.activityUndoDeduct = activityUndoDeduct;   // Undo ingredient deduction
 
 // ── Inventory screen handlers ──
@@ -793,16 +792,6 @@ window.filterDealStore = filterDealStore;     // Filter deals by store chip (Wal
 window.filterDealsLocal = filterDealsLocal;   // Live filter as user types in deals search
 window.loadMoreDeals = loadMoreDeals;         // Show next page of deal cards
 window.setDealsPageSize = setDealsPageSize;   // Set deals page size (10, 25, 50, All)
-// ── ShopRite digital coupon handlers ──
-window.loadCoupons = loadCoupons;             // Fetch and display ShopRite digital coupons
-window.refreshCoupons = refreshCoupons;       // Force-refresh coupons (bypass cache)
-window.searchCoupons = searchCoupons;         // Search coupons via API or local filter
-window.filterCouponCat = filterCouponCat;     // Filter coupons by category chip
-window.filterCouponsLocal = filterCouponsLocal; // Live filter as user types in coupon search
-window.clipCoupon = clipCoupon;               // Clip a coupon to the household's Price Plus Card
-window.loadMoreCoupons = loadMoreCoupons;     // Show next page of coupon cards
-window.setCouponsPageSize = setCouponsPageSize; // Set coupons page size (10, 25, 50, All)
-window.toggleCouponsSection = toggleCouponsSection; // Collapse/expand ShopRite coupons section
 window.toggleDealsSection = toggleDealsSection;     // Collapse/expand Weekly Circular Deals section
 // clrChk — delete all checked (purchased) items from the shopping list.
 // Also records each item as completed for bidirectional Reminders sync,

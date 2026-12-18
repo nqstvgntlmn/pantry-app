@@ -13,7 +13,7 @@
 import { state } from '../state.js';
 import { g, tk, wDates, xSt, ll, showNotif, showOv, hideOv, toTitleCase, formatQtyWithUnit, combineQty, applyTitleCaseWhileTyping, gcat, FRAC_OPTIONS } from '../helpers.js';
 import { saveMp, dbList, svi, dli, svShopItem, dlShopItem, dbSet, dbDelete, logActivity } from '../db.js';
-import { consolidateShopItem, _getProductPreference, getShoppingListCouponMatchCount } from './shopping.js'; // Consolidation-aware add to shopping list + product preferences + coupon count for notif strip
+import { consolidateShopItem, _getProductPreference } from './shopping.js'; // Consolidation-aware add to shopping list + product preferences
 import { UNITS } from './inventory.js'; // Shared unit list for the qty toolbar
 import { autoCategorizeByName, getCategoryDisplay, renderCategoryBadge, openCategoryPicker } from './categorypicker.js';
 
@@ -694,17 +694,6 @@ function checkVarietyNudge() {
   else { el.style.display = "none"; }
 }
 
-// _calcWeeklySavings() — estimates weekly savings from clipped coupons.
-// Scans cached coupon data for clipped items and sums up their dollar values.
-// Returns a numeric total (e.g. 12.50). Falls back to 0 if no data available.
-function _calcWeeklySavings() {
-  try {
-    const raw = localStorage.getItem("ks-clipped-savings");
-    if (raw) return parseFloat(raw) || 0;
-  } catch (_) { /* ignore parse errors */ }
-  return 0;
-}
-
 // _getSuggestedRecipes() — surfaces up to 3 recipes that use ingredients
 // expiring soon. Helps reduce food waste by suggesting timely meals.
 function _getSuggestedRecipes() {
@@ -758,9 +747,6 @@ export function renderSum() {
   const sgrd = g("sgrd");
   if (!sgrd) return;
 
-  // Calculate weekly savings from clipped coupons
-  const savings = _calcWeeklySavings();
-
   // Build the 4 core stat tiles with bento gradient accents
   let html = `
     <div class="sc bento-inventory card-enter" onclick="showScreen('inventory')">
@@ -775,18 +761,6 @@ export function renderSum() {
     <div class="sc bento-recipes card-enter" onclick="showScreen('recipes')" style="animation-delay:.15s">
       <div class="sci">📖</div><div class="scv">${state.recs.length}</div><div class="scl">Saved recipes</div>
     </div>`;
-
-  // Savings hero tile — only shown if user has clipped coupons this week
-  if (savings > 0) {
-    html += `
-    <div class="sc bento-hero card-enter" style="animation-delay:.2s">
-      <div class="savings-icon">💰</div>
-      <div>
-        <div class="savings-amount">$${savings.toFixed(2)}</div>
-        <div class="savings-label">Saved this week from coupons</div>
-      </div>
-    </div>`;
-  }
 
   // Suggested recipes tile — surfaces recipes using expiring ingredients
   const suggestions = _getSuggestedRecipes();
@@ -898,12 +872,6 @@ function renderNotifications() {
 
   // 3. Low stock and shopping count removed — handled by quick-action chips
   // to avoid duplicative navigation on the Home screen.
-
-  // 5. Coupon matches — deal (gold), naturally 0 for non-whitelisted users
-  const couponMatches = getShoppingListCouponMatchCount();
-  if (couponMatches > 0) {
-    pills.push(`<button class="notif-pill notif-deal" onclick="showScreen('shopping');setTimeout(()=>setSHT('coupons'),100)">💰 ${couponMatches} coupon match${couponMatches > 1 ? "es" : ""}</button>`);
-  }
 
   // Render pills or hide strip if nothing to show
   if (pills.length) {
@@ -1277,12 +1245,6 @@ export async function activityUndoCook(actId) {
 // activityClearMeal(actId) — placeholder for clearing a planned meal.
 export async function activityClearMeal(actId) {
   showNotif("Open meal plan to change this day's plan");
-}
-
-// activityUnclip(actId) — placeholder for unclipping a coupon.
-// ShopRite API doesn't support unclipping, so we show a message.
-export async function activityUnclip(actId) {
-  showNotif("Coupons can't be unclipped once loaded to card");
 }
 
 // activityUndoDeduct(actId) — placeholder for undoing ingredient deduction.
