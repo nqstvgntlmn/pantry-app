@@ -1,2 +1,8 @@
 # macOS Finder dev launcher — local-only convenience script
 start-dev.command
+
+# Dependencies — reinstalled from package-lock.json (Vercel runs npm install)
+node_modules/
+
+# Vite build output — Vercel rebuilds this on every deploy
+dist/
